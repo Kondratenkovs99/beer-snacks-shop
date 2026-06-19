@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Белая Белочка</title>
+    <link rel="stylesheet" href="frontend.css">
+</head>
+
+<body>
+<div id="toastContainer" class="toast-container"></div>
+
+<nav class="top-nav">
+    <div class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+    </div>
+
+    <div class="user-menu">
+        <button class="user-icon" onclick="toggleUserMenu(event)">
+            🍺
+            <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+
+        <div id="userDropdown" class="user-dropdown">
+            <button onclick="openModal('loginModal')">Войти</button>
+            <button onclick="openModal('registerModal')">Зарегистрироваться</button>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-overlay">
+        <h1>Белая Белочка</h1>
+        <p>Паб с хорошим пивом, горячими закусками и атмосферой старой Англии!</p>
+    </div>
+</header>
+
+<section id="about" class="about-section">
+    <h2 class="section-title">О нас</h2>
+
+    <div class="about-text">
+        <p>
+            «Белая Белочка» — это паб с атмосферой старой Англии:
+            уютное место, где можно отдохнуть после работы,
+            встретиться с друзьями, посмотреть футбол,
+            сыграть в бильярд или покер и провести вечер
+            за кружкой хорошего пива.
+        </p>
+
+        <p>
+            Мы создавали наш паб как классическое английское заведение —
+            без лишнего пафоса, гламура и неоновых вывесок.
+            Здесь всё держится на простой идее:
+            тёплый свет, деревянный интерьер, спокойная музыка,
+            горячие закуски и атмосфера настоящего мужского вечера.
+        </p>
+
+        <p>
+            Нас вдохновляли старые английские пабы —
+            места, куда приходят не только поесть или выпить,
+            а чтобы расслабиться, поговорить, поддержать любимую команду
+            и почувствовать себя среди своих.
+        </p>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <h2 class="section-title">Атмосфера паба</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-item large">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80"
+                 alt="Белая Белочка">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1779372178902-5d355e0dfe06?q=80&w=687&auto=format&fit=crop"
+                 alt="Барная стойка">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1683117630625-94390d7b1a4b?q=80&w=687&auto=format&fit=crop"
+                 alt="Компания за столом">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1558210598-89ba75b1724e?q=80&w=1171&auto=format&fit=crop"
+                 alt="Посетители паба">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1560477906-8c8907417013?q=80&w=1170&auto=format&fit=crop"
+                 alt="Интерьер английского паба">
+        </div>
+    </div>
+</section>
+
+<main id="menu">
+    <section class="intro">
+        <h2>Меню паба</h2>
+        <p>Не зевай - вкусное пиво выбирай!</p>
+    </section>
+
+    <section>
+        <h2 class="section-title">Напитки</h2>
+        <div id="drinks" class="products"></div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Еда и закуски</h2>
+        <div id="food" class="products"></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-top">
+            <div class="footer-brand-row">
+                <img src="images/logo.png" alt="B&B" class="footer-logo">
+
+                <div class="footer-brand">
+                    <h2>Белая Белочка</h2>
+                    <p>Паб с атмосферой старой Англии.</p>
+                </div>
+            </div>
+
+            <div class="footer-info">
+                <p><strong>Адрес:</strong> Санкт-Петербург, Невский проспект, 42</p>
+                <p><strong>Время работы:</strong> ежедневно 12:00–02:00</p>
+                <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+            </div>
+        </div>
+
+        <div class="footer-links">
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Пользовательское соглашение</a>
+    <a href="offer.html">Публичная оферта</a>
+    <a href="delivery.html">Доставка и оплата</a>
+        </div>
+
+        <div class="footer-requisites">
+    <p><strong>ООО «Белая Белочка»</strong></p>
+    <p>ИНН: 7815473286</p>
+    <p>КПП: 784101001</p>
+    <p>ОГРН: 1187847236154</p>
+    </div>
+
+        <div class="footer-bottom">
+            <p>Учебный DevOps-проект. Реальная продажа алкоголя не осуществляется.</p>
+            <p>Kondratenkovs Production © 2026</p>
+        </div>
+    </div>
+</footer>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        <h2>Вход</h2>
+
+        <input id="loginEmail" type="email" placeholder="Email">
+        <input id="loginPassword" type="password" placeholder="Пароль">
+
+        <button onclick="loginUser()">Войти</button>
+
+        <p class="forgot-password" onclick="openModal('forgotPasswordModal')">
+            Забыли пароль?
+        </p>
+
+        <p id="loginMessage" class="auth-message"></p>
+    </div>
+</div>
+
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('registerModal')">&times;</span>
+        <h2>Регистрация</h2>
+
+        <input id="registerEmail" type="email" placeholder="Email">
+        <input id="registerPassword" type="password" placeholder="Пароль">
+        <input id="registerPasswordRepeat" type="password" placeholder="Повторите пароль">
+
+        <button onclick="registerUser()">Зарегистрироваться</button>
+
+        <p id="registerMessage" class="auth-message"></p>
+    </div>
+</div>
+
+<div id="forgotPasswordModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('forgotPasswordModal')">&times;</span>
+        <h2>Восстановление пароля</h2>
+
+        <input id="forgotPasswordEmail" type="email" placeholder="Введите email">
+
+        <button onclick="resetPassword()">Восстановить пароль</button>
+
+        <p id="forgotPasswordMessage" class="auth-message"></p>
+    </div>
+</div>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content cart-modal-content">
+        <span class="close" onclick="closeModal('cartModal')">&times;</span>
+
+        <h2>Корзина</h2>
+
+        <div id="cartItemsWrapper">
+            <div id="cartItems"></div>
+        </div>
+
+        <div class="cart-footer">
+            <p id="cartTotal" class="cart-total"></p>
+
+            <button onclick="clearCart()">Очистить корзину</button>
+            <button onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+</div>
+
+<div id="checkoutModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('checkoutModal')">&times;</span>
+
+        <h2>Оформление заказа</h2>
+
+        <input id="checkoutAddress" type="text" placeholder="Адрес доставки">
+        <input id="checkoutPhone" type="text" placeholder="Телефон">
+
+        <button onclick="submitOrder()">Подтвердить заказ</button>
+
+        <p id="checkoutMessage" class="auth-message"></p>
+    </div>
+</div>
+
+<div id="historyModal" class="modal">
+    <div class="modal-content history-modal-content">
+        <span class="close" onclick="closeModal('historyModal')">&times;</span>
+
+        <h2>История заказов</h2>
+
+        <div id="ordersHistory"></div>
+    </div>
+</div>
+
+<div id="adminModal" class="modal">
+    <div class="modal-content admin-modal-content">
+        <span class="close" onclick="closeModal('adminModal')">&times;</span>
+
+        <h2>Админ-панель</h2>
+
+        <div id="adminOrders"></div>
+    </div>
+</div>
+
+<div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close" onclick="closeGallery()">×</span>
+    <button class="gallery-arrow gallery-prev" onclick="prevGalleryImage()">‹</button>
+
+    <img id="galleryModalImage" src="" alt="Фото паба">
+
+    <button class="gallery-arrow gallery-next" onclick="nextGalleryImage()">›</button>
+</div>
+
+<script src="frontend.js"></script>
+</body>
+</html>
